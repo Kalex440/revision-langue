@@ -12,6 +12,7 @@
      oreille : n° des phrases courtes utilisées pour « phrase à l'oreille »
    ===================================================================== */
 window.VIDEO = {
+  nom: "Anglais", drapeau: "🇬🇧", cle: "rl:progres",
   id: "k0n_1Pn5B0E",
   titre: "Learn English through Anime",
   chaine: "Learn English with Jessica",

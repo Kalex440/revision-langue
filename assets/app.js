@@ -14,7 +14,13 @@
   const L = window.LECONS || [], V = window.VIDEO || {};
 
   /* ---------- Progression ---------- */
-  const CLE = "rl:progres";
+  const CLE = V.cle || "rl:progres"; /* une clé par langue (anglais garde « rl:progres ») */
+  const NOM = V.nom || "Anglais", nomMin = NOM.toLowerCase();
+  /* découpe en mots : Intl.Segmenter pour le japonais et le mandarin (pas d'espaces) */
+  const SEG = V.segmenter && window.Intl && Intl.Segmenter ? new Intl.Segmenter(V.langue, { granularity: "word" }) : null;
+  const couper = ph => { if (!SEG) return ph.split(/\s+/); const o = []; for (const x of SEG.segment(ph)) { if (!x.segment.trim()) continue; if (!x.isWordLike && o.length) o[o.length - 1] += x.segment; else o.push(x.segment); } return o; };
+  const coller = a => a.join(SEG ? "" : " ");
+  const sansEsp = t => SEG ? t.replace(/\s+/g, "") : t;
   const vide = () => ({ version: 1, lecon: 1, faites: [], appris: {}, rates: {}, maj: null });
   function lire() { try { return normaliser(JSON.parse(localStorage.getItem(CLE))); } catch (e) { return vide(); } }
   function normaliser(d) { const p = Object.assign(vide(), d || {}); Object.keys(p.rates).forEach(k => { if (typeof p.rates[k] === "number") p.rates[k] = { fois: p.rates[k], lecon: 0 }; }); return p; }
@@ -46,8 +52,8 @@
     const total = tousLesMots().length, nApp = Object.keys(P.appris).length, nRat = Object.keys(P.rates).length;
     const suiv = Math.min(P.lecon, L.length), toutFini = P.faites.length >= L.length;
     app.innerHTML = `
-      <header class="hero"><p class="sur">${esc(V.langue === "en-US" ? "Anglais" : "Langue")} · niveau ${esc(V.niveau || "")}</p>
-        <h1>Révision langue</h1>
+      <header class="hero"><p class="sur"><a href="../index.html">← Toutes les langues</a> · ${esc(NOM)} · niveau ${esc(V.niveau || "")}</p>
+        <h1>${esc(V.drapeau || "")} ${esc(NOM)}</h1>
         <p>J'apprends en comprenant de vraies vidéos sur les mangas, pas avec des règles de grammaire.</p>
         <a class="gros-btn" href="lecons/jour-${suiv}.html">${toutFini ? "🔁 Revoir la dernière leçon" : `▶ Leçon du jour : jour ${suiv}`}</a></header>
       <section class="carte"><h2>📺 La vidéo</h2>
@@ -60,9 +66,9 @@
         ${nRat ? `<p class="petit">À revoir en premier : ${Object.keys(P.rates).map(esc).join(", ")}</p>` : ""}</section>
       <section class="carte"><h2>🗂️ Anki et sauvegarde</h2>
         <p><button class="btn" id="anki">Exporter mes mots pour Anki</button> <button class="btn sec" id="exp">Télécharger progres.json</button> <label class="btn sec">Importer progres.json<input type="file" id="imp" accept=".json,application/json" hidden></label></p>
-        <p class="petit">Le fichier Anki contient chaque mot, son sens, la phrase d'origine et sa traduction. Dans Anki : <i>Fichier → Importer</i>. Pour l'audio, ajoute <code>{{tts en_US:Recto}}</code> au modèle de carte : Anki lit alors le mot à voix haute.<br>Ta progression est gardée dans ce navigateur. Pour la passer sur un autre appareil, télécharge <i>progres.json</i> ici puis importe-le là-bas.</p>
+        <p class="petit">Le fichier Anki contient chaque mot, son sens, la phrase d'origine et sa traduction. Dans Anki : <i>Fichier → Importer</i>. Pour l'audio, ajoute <code>{{tts ${esc((V.langue || "en-US").replace("-", "_"))}:Recto}}</code> au modèle de carte : Anki lit alors le mot à voix haute.<br>Ta progression est gardée dans ce navigateur. Pour la passer sur un autre appareil, télécharge <i>progres.json</i> ici puis importe-le là-bas.</p>
         <p><button class="lien" id="raz">Remettre ma progression à zéro</button></p></section>
-      <p class="pied">Sous-titres : piste anglaise générée automatiquement par YouTube, corrigée et traduite pour ce site.</p>`;
+      <p class="pied">${esc(V.source || "Sous-titres : piste anglaise générée automatiquement par YouTube, corrigée et traduite pour ce site.")}</p>`;
     $("#anki").onclick = exporterAnki;
     $("#exp").onclick = () => telecharger("progres.json", JSON.stringify(P, null, 2), "application/json");
     $("#imp").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const d = JSON.parse(t); if (!d || typeof d !== "object" || !d.appris) throw 0; P = normaliser(d); ecrire(P); accueil(app); } catch (x) { alert("Ce fichier n'est pas une sauvegarde valide."); } }); };
@@ -82,14 +88,14 @@
     const l = L.find(x => x.n === n); if (!l) { app.innerHTML = `<p class="carte">Leçon introuvable. <a href="../index.html">Retour</a></p>`; return; }
     if (P.lecon < n && !P.faites.includes(n)) { /* on peut ouvrir une leçon en avance, sans changer « la leçon du jour » */ }
     leconCourante = n;
-    document.title = `Jour ${n} · ${l.titre} | Révision langue`;
+    document.title = `Jour ${n} · ${l.titre} | ${NOM} · Révision langue`;
     app.innerHTML = `
-      <nav class="fil"><a href="../index.html">← Révision langue</a>${n > 1 ? `<a href="jour-${n - 1}.html">Jour ${n - 1}</a>` : ""}${n < L.length ? `<a href="jour-${n + 1}.html">Jour ${n + 1} →</a>` : ""}</nav>
+      <nav class="fil"><a href="../index.html">← ${esc(NOM)}</a>${n > 1 ? `<a href="jour-${n - 1}.html">Jour ${n - 1}</a>` : ""}${n < L.length ? `<a href="jour-${n + 1}.html">Jour ${n + 1} →</a>` : ""}</nav>
       <header class="titre-lecon"><p class="sur">Jour ${n} sur ${L.length} · ${minsec(l.debut)} → ${minsec(l.fin)}</p><h1>${esc(l.titre)}</h1></header>
       <section class="carte video-carte"><div class="video"><div id="yt"></div></div>
         <p class="aide">👆 Clique sur une phrase pour la réécouter autant que tu veux. <button class="btn sec" id="tout">▶ Tout le passage</button></p></section>
       <section class="carte"><h2>📜 Les phrases</h2><ol class="phrases">${l.phrases.map((p, i) => `
-        <li data-i="${i}"><button class="ph" data-t="${p[0]}" title="Réécouter cette phrase">${surligner(p[1], l.mots.filter(m => m[3] === i))}</button>
+        <li data-i="${i}"><button class="ph" dir="auto" data-t="${p[0]}" title="Réécouter cette phrase">${surligner(p[1], l.mots.filter(m => m[3] === i))}</button>
         <button class="trad-btn" aria-expanded="false">Traduction</button><p class="trad" hidden>${esc(p[2])}</p></li>`).join("")}</ol></section>
       <section class="carte"><h2>🔑 Les mots à retenir</h2><ul class="mots">${l.mots.map(m => `
         <li><button class="dire" data-dire="${esc(m[0])}" title="Écouter">🔊</button><b>${esc(m[0])}</b> <span>${esc(m[2])}</span>
@@ -185,7 +191,7 @@
   }
   function jeuAssoc(z, mots, ok, fini) {
     const s = mots.slice(0, 6); let choisi = null, trouves = 0;
-    z.innerHTML = `<p class="consigne">Clique sur un mot anglais, puis sur sa traduction.</p><div class="assoc"><div>${melange(s).map(m => `<button class="a-mot" data-m="${esc(m.mot)}">${esc(m.mot)}</button>`).join("")}</div><div>${melange(s).map(m => `<button class="a-tr" data-m="${esc(m.mot)}">${esc(m.sens)}</button>`).join("")}</div></div>`;
+    z.innerHTML = `<p class="consigne">Clique sur un mot en ${esc(nomMin)}, puis sur sa traduction.</p><div class="assoc"><div>${melange(s).map(m => `<button class="a-mot" data-m="${esc(m.mot)}">${esc(m.mot)}</button>`).join("")}</div><div>${melange(s).map(m => `<button class="a-tr" data-m="${esc(m.mot)}">${esc(m.sens)}</button>`).join("")}</div></div>`;
     const deja = new Set();
     z.querySelectorAll(".a-mot").forEach(b => b.onclick = () => { z.querySelectorAll(".a-mot").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); choisi = b; });
     z.querySelectorAll(".a-tr").forEach(b => b.onclick = () => {
@@ -201,7 +207,7 @@
       if (i >= s.length) { z.innerHTML = `<p class="info">Mots manquants terminés !</p>`; fini(); return; }
       const m = s[i], trou = m.phrase.replace(m.forme, "_____");
       const choix = melange([m.forme, ...melange(mots.filter(x => x.mot !== m.mot).map(x => x.forme)).slice(0, 3)]);
-      z.innerHTML = `<p class="consigne">Quel mot manque ? (${i + 1}/${s.length})</p><p class="phrase-trou">${esc(trou)}</p><p class="petit">${esc(m.trad)}</p><div class="choix">${choix.map(c => `<button class="btn sec" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><p class="retour" aria-live="polite"></p>`;
+      z.innerHTML = `<p class="consigne">Quel mot manque ? (${i + 1}/${s.length})</p><p class="phrase-trou" dir="auto">${esc(trou)}</p><p class="petit">${esc(m.trad)}</p><div class="choix">${choix.map(c => `<button class="btn sec" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div><p class="retour" aria-live="polite"></p>`;
       let rate = false;
       z.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
         if (b.dataset.c === m.forme) { b.classList.add("bon"); if (!rate) { noter(m.mot, true); ok(); } $(".retour", z).textContent = "Bravo !"; dire(m.phrase); setTimeout(() => { i++; tour(); }, 1300); }
@@ -214,12 +220,12 @@
     let i = 0;
     const tour = () => {
       if (i >= phrases.length) { z.innerHTML = `<p class="info">Phrases à l'oreille terminées !</p>`; fini(); return; }
-      const ph = phrases[i], mots = ph.split(/\s+/), rep = [];
+      const ph = phrases[i], mots = couper(ph), rep = [];
       z.innerHTML = `<p class="consigne">Écoute, puis remets les mots dans l'ordre. (${i + 1}/${phrases.length})</p>
         <p><button class="btn" data-ec>🔊 Écouter</button> <button class="btn sec" data-lent>🐢 Plus lentement</button></p>
-        <p class="reponse" aria-live="polite"></p><div class="choix etiquettes">${melange(mots.map((m, k) => ({ m, k }))).map(o => `<button class="btn sec" data-k="${o.k}">${esc(o.m)}</button>`).join("")}</div>
+        <p class="reponse" dir="auto" aria-live="polite"></p><div class="choix etiquettes" dir="auto">${melange(mots.map((m, k) => ({ m, k }))).map(o => `<button class="btn sec" data-k="${o.k}">${esc(o.m)}</button>`).join("")}</div>
         <p><button class="lien" data-eff>Effacer</button></p><p class="retour" aria-live="polite"></p>`;
-      const maj = () => { $(".reponse", z).textContent = rep.map(k => mots[k]).join(" ") || "…"; };
+      const maj = () => { $(".reponse", z).textContent = coller(rep.map(k => mots[k])) || "…"; };
       maj(); setTimeout(() => dire(ph), 300);
       $("[data-ec]", z).onclick = () => dire(ph); $("[data-lent]", z).onclick = () => dire(ph, true);
       $("[data-eff]", z).onclick = () => { rep.length = 0; z.querySelectorAll("[data-k]").forEach(b => b.disabled = false); maj(); $(".retour", z).textContent = ""; };
@@ -227,7 +233,7 @@
       z.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
         rep.push(+b.dataset.k); b.disabled = true; maj();
         if (rep.length === mots.length) {
-          const bon = rep.map(k => mots[k]).join(" ") === ph;
+          const bon = sansEsp(coller(rep.map(k => mots[k]))) === sansEsp(ph);
           if (bon) { $(".retour", z).textContent = "Parfait !"; if (!rate) ok(); setTimeout(() => { i++; tour(); }, 1200); }
           else { rate = true; $(".retour", z).innerHTML = `Pas encore. La bonne phrase : <b>${esc(ph)}</b>. Clique sur « Effacer » pour réessayer, ou passe à la suivante. <button class="lien" data-pas>Suivante →</button>`; $("[data-pas]", z).onclick = () => { i++; tour(); }; }
         }

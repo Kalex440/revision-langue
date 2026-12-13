@@ -5,13 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <title>Révision langue</title>
-<meta name="description" content="Apprendre l'anglais avec de vraies vidéos sur les mangas : phrases cliquables, traductions, jeux et progression.">
+<meta name="description" content="Apprendre des langues avec de vraies vidéos sur les mangas et les animes : phrases cliquables, traductions, jeux et progression.">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.langues{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.langues a{display:flex;gap:14px;align-items:center;height:100%;background:var(--papier);border:3px solid var(--encre);border-radius:16px;padding:14px 16px;color:var(--encre);text-decoration:none;box-shadow:4px 4px 0 var(--encre)}
+.langues a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--encre)}
+.langues .dr{font-size:40px;line-height:1}
+.langues b{display:block;font-size:20px}
+.langues small{display:block;color:var(--gris);font-size:14px;line-height:1.35}
+.langues .prog{color:var(--vert);font-weight:800}
+.langues .bientot a{border-style:dashed;box-shadow:none}
+</style>
 </head>
 <body>
-<div id="app"><p>Chargement…</p></div>
-<noscript>Ce site a besoin de JavaScript.</noscript>
-<script src="data/lecons.js"></script>
-<script src="assets/app.js"></script>
+<div id="app">
+  <header class="hero">
+    <p class="sur">Révision langue</p>
+    <h1>Choisis ta langue</h1>
+    <p>J'apprends en comprenant de vraies vidéos sur les mangas et les animes, pas avec des règles de grammaire.</p>
+  </header>
+  <ul class="langues" id="langues"></ul>
+  <p class="pied">Ta progression est gardée dans ce navigateur, séparément pour chaque langue.</p>
+</div>
+<script>
+{
+  const L = [
+    ["anglais", "🇬🇧", "Anglais", "A2 · discussion sur One Piece", "rl:progres", 3],
+    ["allemand", "🇩🇪", "Allemand", "A1 · Hana et la petite étoile", "rl:progres:de", 1],
+    ["japonais", "🇯🇵", "Japonais", "Débutant · commander au café", "rl:progres:ja", 1],
+    ["arabe", "🇸🇦", "Arabe", "Débutant · Dragon Ball Super", "rl:progres:ar", 1],
+    ["turc", "🇹🇷", "Turc", "Débutant · guide One Piece", "rl:progres:tr", 1],
+    ["mandarin", "🇨🇳", "Mandarin", "HSK 1-2 · Xiaoyu et son manga", "rl:progres:zh", 1],
+    ["arameen", "📜", "Araméen", "Pas encore de vidéo : voir pourquoi", "", 0]
+  ];
+  const lire = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
+  document.getElementById("langues").innerHTML = L.map(([d, dr, nom, sous, cle, n]) => {
+    const p = cle ? lire(cle) : null;
+    const prog = p ? `<small class="prog">${(p.faites || []).length}/${n} leçon(s) · ${Object.keys(p.appris || {}).length} mots appris</small>` : (n ? `<small>${n} leçon${n > 1 ? "s" : ""} prête${n > 1 ? "s" : ""}</small>` : "");
+    return `<li class="${n ? "" : "bientot"}"><a href="${d}/index.html"><span class="dr" aria-hidden="true">${dr}</span><span><b>${nom}</b><small>${sous}</small>${prog}</span></a></li>`;
+  }).join("");
+}
+</script>
 </body>
 </html>
