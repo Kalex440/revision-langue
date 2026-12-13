@@ -9,4 +9,4 @@ Apprendre une langue en comprenant de vraies vidéos YouTube sur les mangas, san
 - `assets/app.js`, `assets/style.css` : le moteur et le style.
 
 Site statique, hébergé gratuitement sur GitHub Pages. La progression est gardée dans le navigateur.
-- `outils/nouvelles_langues.py` : génère les dossiers des langues (sauf l’anglais) à partir des données.
+- `outils/nouvelles_langues.py` : génère les dossiers des langues (sauf l’anglais). Turc et araméen : thèmes d’expressions sans vidéo, façon guide de conversation.

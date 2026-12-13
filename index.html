@@ -35,15 +35,15 @@
     ["allemand", "🇩🇪", "Allemand", "A1 · Hana et la petite étoile", "rl:progres:de", 1],
     ["japonais", "🇯🇵", "Japonais", "Débutant · commander au café", "rl:progres:ja", 1],
     ["arabe", "🇸🇦", "Arabe", "Débutant · Dragon Ball Super", "rl:progres:ar", 1],
-    ["turc", "🇹🇷", "Turc", "Débutant · guide One Piece", "rl:progres:tr", 1],
+    ["turc", "🇹🇷", "Turc", "Débutant · 7 thèmes d'expressions du quotidien", "rl:progres:tr", 7],
     ["mandarin", "🇨🇳", "Mandarin", "HSK 1-2 · Xiaoyu et son manga", "rl:progres:zh", 1],
-    ["arameen", "📜", "Araméen", "Pas encore de vidéo : voir pourquoi", "", 0]
+    ["arameen", "📜", "Araméen", "Soureth · 3 thèmes, premiers mots", "rl:progres:arc", 3]
   ];
   const lire = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
   document.getElementById("langues").innerHTML = L.map(([d, dr, nom, sous, cle, n]) => {
     const p = cle ? lire(cle) : null;
     const prog = p ? `<small class="prog">${(p.faites || []).length}/${n} leçon(s) · ${Object.keys(p.appris || {}).length} mots appris</small>` : (n ? `<small>${n} leçon${n > 1 ? "s" : ""} prête${n > 1 ? "s" : ""}</small>` : "");
-    return `<li class="${n ? "" : "bientot"}"><a href="${d}/index.html"><span class="dr" aria-hidden="true">${dr}</span><span><b>${nom}</b><small>${sous}</small>${prog}</span></a></li>`;
+    return `<li><a href="${d}/index.html"><span class="dr" aria-hidden="true">${dr}</span><span><b>${nom}</b><small>${sous}</small>${prog}</span></a></li>`;
   }).join("");
 }
 </script>

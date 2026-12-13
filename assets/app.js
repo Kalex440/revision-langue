@@ -20,6 +20,7 @@
   const SEG = V.segmenter && window.Intl && Intl.Segmenter ? new Intl.Segmenter(V.langue, { granularity: "word" }) : null;
   const couper = ph => { if (!SEG) return ph.split(/\s+/); const o = []; for (const x of SEG.segment(ph)) { if (!x.segment.trim()) continue; if (!x.isWordLike && o.length) o[o.length - 1] += x.segment; else o.push(x.segment); } return o; };
   const coller = a => a.join(SEG ? "" : " ");
+  const VOIX = V.voix !== false, VIDEO = !!V.id; let Lcour = null;
   const sansEsp = t => SEG ? t.replace(/\s+/g, "") : t;
   const vide = () => ({ version: 1, lecon: 1, faites: [], appris: {}, rates: {}, maj: null });
   function lire() { try { return normaliser(JSON.parse(localStorage.getItem(CLE))); } catch (e) { return vide(); } }
@@ -40,6 +41,7 @@
   /* ---------- Voix (synthèse du navigateur, remplace gTTS) ---------- */
   function voix() { const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; return vs.find(v => v.lang === V.langue) || vs.find(v => v.lang && v.lang.slice(0, 2) === (V.langue || "en").slice(0, 2)); }
   function dire(texte, lent) {
+    if (!VOIX) return;
     if (!window.speechSynthesis) { alert("Ton navigateur ne sait pas lire à voix haute. Essaie avec Chrome ou Safari."); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte); u.lang = V.langue || "en-US"; u.rate = lent ? 0.7 : 0.9; const v = voix(); if (v) u.voice = v;
@@ -54,12 +56,12 @@
     app.innerHTML = `
       <header class="hero"><p class="sur"><a href="../index.html">← Toutes les langues</a> · ${esc(NOM)} · niveau ${esc(V.niveau || "")}</p>
         <h1>${esc(V.drapeau || "")} ${esc(NOM)}</h1>
-        <p>J'apprends en comprenant de vraies vidéos sur les mangas, pas avec des règles de grammaire.</p>
+        <p>${esc(V.intro || "J'apprends en comprenant de vraies vidéos sur les mangas, pas avec des règles de grammaire.")}</p>
         <a class="gros-btn" href="lecons/jour-${suiv}.html">${toutFini ? "🔁 Revoir la dernière leçon" : `▶ Leçon du jour : jour ${suiv}`}</a></header>
-      <section class="carte"><h2>📺 La vidéo</h2>
-        <p><b>${esc(V.titre)}</b> · ${esc(V.chaine)} · <a href="https://www.youtube.com/watch?v=${esc(V.id)}" target="_blank" rel="noopener">voir sur YouTube</a></p>
+      <section class="carte">${VIDEO ? `<h2>📺 La vidéo</h2>
+        <p><b>${esc(V.titre)}</b> · ${esc(V.chaine)} · <a href="https://www.youtube.com/watch?v=${esc(V.id)}" target="_blank" rel="noopener">voir sur YouTube</a></p>` : `<h2>🗂️ Les thèmes</h2><p>${esc(V.titre || "")}</p>`}
         <ol class="liste-lecons">${L.map(l => { const fait = P.faites.includes(l.n), cour = l.n === suiv && !toutFini;
-          return `<li class="${fait ? "fait" : ""} ${cour ? "cour" : ""}"><a href="lecons/jour-${l.n}.html"><span class="rond">${fait ? "✓" : l.n}</span><span><b>Jour ${l.n} · ${esc(l.titre)}</b><small>${esc(l.resume)} · ${minsec(l.debut)} → ${minsec(l.fin)}</small></span></a></li>`; }).join("")}</ol></section>
+          return `<li class="${fait ? "fait" : ""} ${cour ? "cour" : ""}"><a href="lecons/jour-${l.n}.html"><span class="rond">${fait ? "✓" : l.n}</span><span><b>Jour ${l.n} · ${esc(l.titre)}</b><small>${l.niveau ? esc(l.niveau) + " · " : ""}${esc(l.resume)}${VIDEO ? ` · ${minsec(l.debut)} → ${minsec(l.fin)}` : ""}</small></span></a></li>`; }).join("")}</ol></section>
       <section class="carte"><h2>🌱 Ma progression</h2>
         <div class="stats"><div><b>${nApp}</b><span>mots appris</span></div><div><b>${nRat}</b><span>mots à revoir</span></div><div><b>${P.faites.length}/${L.length}</b><span>leçons finies</span></div></div>
         <div class="jauge" aria-label="${nApp} mots appris sur ${total}"><i style="width:${total ? Math.round(nApp / total * 100) : 0}%"></i></div>
@@ -91,14 +93,16 @@
     document.title = `Jour ${n} · ${l.titre} | ${NOM} · Révision langue`;
     app.innerHTML = `
       <nav class="fil"><a href="../index.html">← ${esc(NOM)}</a>${n > 1 ? `<a href="jour-${n - 1}.html">Jour ${n - 1}</a>` : ""}${n < L.length ? `<a href="jour-${n + 1}.html">Jour ${n + 1} →</a>` : ""}</nav>
-      <header class="titre-lecon"><p class="sur">Jour ${n} sur ${L.length} · ${minsec(l.debut)} → ${minsec(l.fin)}</p><h1>${esc(l.titre)}</h1></header>
-      <section class="carte video-carte"><div class="video"><div id="yt"></div></div>
-        <p class="aide">👆 Clique sur une phrase pour la réécouter autant que tu veux. <button class="btn sec" id="tout">▶ Tout le passage</button></p></section>
+      <header class="titre-lecon"><p class="sur">Jour ${n} sur ${L.length} · ${VIDEO ? `${minsec(l.debut)} → ${minsec(l.fin)}` : esc(l.niveau || "Thème")}</p><h1>${esc(l.titre)}</h1></header>
+      ${VIDEO ? `<section class="carte video-carte"><div class="video"><div id="yt"></div></div>
+        <p class="aide">👆 Clique sur une phrase pour la réécouter autant que tu veux. <button class="btn sec" id="tout">▶ Tout le passage</button></p></section>`
+      : `<section class="carte"><p class="aide">${VOIX ? `👆 Touche une phrase pour l'écouter, autant que tu veux. <button class="btn sec" id="tout">▶ Tout écouter</button> <button class="btn sec" id="lent">🐢 Lentement</button>` : "👆 Touche une phrase pour voir sa traduction. Sous chaque phrase : comment elle s'écrit en alphabet syriaque."}</p></section>`}
       <section class="carte"><h2>📜 Les phrases</h2><ol class="phrases">${l.phrases.map((p, i) => `
-        <li data-i="${i}"><button class="ph" dir="auto" data-t="${p[0]}" title="Réécouter cette phrase">${surligner(p[1], l.mots.filter(m => m[3] === i))}</button>
+        <li data-i="${i}"><button class="ph" dir="auto" data-t="${p[0]}" title="${VOIX ? "Écouter cette phrase" : "Voir la traduction"}">${surligner(p[1], l.mots.filter(m => m[3] === i))}</button>${p[3] ? `<small class="pron" dir="auto">${esc(p[3])}</small>` : ""}
         <button class="trad-btn" aria-expanded="false">Traduction</button><p class="trad" hidden>${esc(p[2])}</p></li>`).join("")}</ol></section>
+      ${l.note ? `<section class="carte"><h2>💡 Bon à savoir</h2><p>${esc(l.note)}</p></section>` : ""}
       <section class="carte"><h2>🔑 Les mots à retenir</h2><ul class="mots">${l.mots.map(m => `
-        <li><button class="dire" data-dire="${esc(m[0])}" title="Écouter">🔊</button><b>${esc(m[0])}</b> <span>${esc(m[2])}</span>
+        <li>${VOIX ? `<button class="dire" data-dire="${esc(m[0])}" title="Écouter">🔊</button>` : ""}<b>${esc(m[0])}</b> <span>${esc(m[2])}</span>
         <small>« ${esc(l.phrases[m[3]][1])} »</small></li>`).join("")}</ul></section>
       <section class="carte" id="jeux"><h2>🎮 Les jeux</h2>
         <div class="ver" id="ver"></div>
@@ -106,7 +110,12 @@
     // vidéo YouTube (API iframe)
     const fins = l.phrases.map((p, i) => i + 1 < l.phrases.length ? l.phrases[i + 1][0] : l.fin);
     const creer = () => { lecteur = new YT.Player("yt", { videoId: V.id, playerVars: { start: Math.floor(l.debut), end: Math.ceil(l.fin), rel: 0, playsinline: 1, modestbranding: 1 }, events: { onReady: suivre } }); };
-    if (window.YT && YT.Player) creer(); else { window.onYouTubeIframeAPIReady = creer; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+    Lcour = l;
+    if (!VIDEO) {
+      app.querySelectorAll(".ph").forEach((b, i) => b.onclick = () => { app.querySelectorAll(".phrases li").forEach((li, k) => li.classList.toggle("encours", k === i)); if (VOIX) dire(l.phrases[i][1]); else b.parentElement.querySelector(".trad-btn").click(); });
+      const toutes = lent => { if (!window.speechSynthesis) return dire(""); speechSynthesis.cancel(); l.phrases.forEach(p => { const u = new SpeechSynthesisUtterance(p[1]); u.lang = V.langue; u.rate = lent ? 0.7 : 0.9; const v = voix(); if (v) u.voice = v; speechSynthesis.speak(u); }); };
+      if ($("#tout")) { $("#tout").onclick = () => toutes(false); $("#lent").onclick = () => toutes(true); }
+    } else if (window.YT && YT.Player) creer(); else { window.onYouTubeIframeAPIReady = creer; const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
     function suivre() {
       setInterval(() => {
         if (!lecteur || !lecteur.getCurrentTime) return; const t = lecteur.getCurrentTime();
@@ -115,8 +124,8 @@
         document.querySelectorAll(".phrases li").forEach((li, i) => li.classList.toggle("encours", i === k && t <= l.fin + 0.5));
       }, 200);
     }
-    app.querySelectorAll(".ph").forEach((b, i) => b.onclick = () => { if (!lecteur || !lecteur.seekTo) return; stopA = fins[i] + 0.3; lecteur.seekTo(l.phrases[i][0], true); lecteur.playVideo(); });
-    $("#tout").onclick = () => { if (!lecteur || !lecteur.seekTo) return; stopA = l.fin; lecteur.seekTo(l.debut, true); lecteur.playVideo(); };
+    if (VIDEO) app.querySelectorAll(".ph").forEach((b, i) => b.onclick = () => { if (!lecteur || !lecteur.seekTo) return; stopA = fins[i] + 0.3; lecteur.seekTo(l.phrases[i][0], true); lecteur.playVideo(); });
+    if (VIDEO) $("#tout").onclick = () => { if (!lecteur || !lecteur.seekTo) return; stopA = l.fin; lecteur.seekTo(l.debut, true); lecteur.playVideo(); };
     app.querySelectorAll(".trad-btn").forEach(b => b.onclick = () => { const p = b.nextElementSibling, o = p.hidden; p.hidden = !o; b.setAttribute("aria-expanded", o); b.textContent = o ? "Cacher" : "Traduction"; });
     app.querySelectorAll("[data-dire]").forEach(b => b.onclick = () => dire(b.dataset.dire));
     jeux(l);
@@ -221,13 +230,14 @@
     const tour = () => {
       if (i >= phrases.length) { z.innerHTML = `<p class="info">Phrases à l'oreille terminées !</p>`; fini(); return; }
       const ph = phrases[i], mots = couper(ph), rep = [];
-      z.innerHTML = `<p class="consigne">Écoute, puis remets les mots dans l'ordre. (${i + 1}/${phrases.length})</p>
-        <p><button class="btn" data-ec>🔊 Écouter</button> <button class="btn sec" data-lent>🐢 Plus lentement</button></p>
+      const tr = ((Lcour && Lcour.phrases.find(p => p[1] === ph)) || [])[2] || "";
+      z.innerHTML = `${VOIX ? `<p class="consigne">Écoute, puis remets les mots dans l'ordre. (${i + 1}/${phrases.length})</p>
+        <p><button class="btn" data-ec>🔊 Écouter</button> <button class="btn sec" data-lent>🐢 Plus lentement</button></p>` : `<p class="consigne">Remets les mots dans l'ordre pour dire : « ${esc(tr)} » (${i + 1}/${phrases.length})</p>`}
         <p class="reponse" dir="auto" aria-live="polite"></p><div class="choix etiquettes" dir="auto">${melange(mots.map((m, k) => ({ m, k }))).map(o => `<button class="btn sec" data-k="${o.k}">${esc(o.m)}</button>`).join("")}</div>
         <p><button class="lien" data-eff>Effacer</button></p><p class="retour" aria-live="polite"></p>`;
       const maj = () => { $(".reponse", z).textContent = coller(rep.map(k => mots[k])) || "…"; };
       maj(); setTimeout(() => dire(ph), 300);
-      $("[data-ec]", z).onclick = () => dire(ph); $("[data-lent]", z).onclick = () => dire(ph, true);
+      if (VOIX) { $("[data-ec]", z).onclick = () => dire(ph); $("[data-lent]", z).onclick = () => dire(ph, true); }
       $("[data-eff]", z).onclick = () => { rep.length = 0; z.querySelectorAll("[data-k]").forEach(b => b.disabled = false); maj(); $(".retour", z).textContent = ""; };
       let rate = false;
       z.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {

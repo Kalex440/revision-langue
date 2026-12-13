@@ -74,3 +74,4 @@ mark{background:#ffd6e2;border-radius:4px;padding:0 2px}
 .fin{text-align:center;border:3px dashed var(--vert);border-radius:14px;padding:12px;margin-top:12px;background:#effcf5}
 .gros{font-size:22px;font-weight:900}
 @media (max-width:560px){h1{font-size:36px}.titre-lecon h1{font-size:30px}.stats b{font-size:22px}.assoc button{font-size:14px}}
+.pron{display:block;color:var(--gris);font-size:14px;font-style:italic;margin:2px 0 4px}
