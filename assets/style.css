@@ -1,0 +1,76 @@
+/* Révision langue — style (ambiance manga, papier et encre) */
+:root{--encre:#1d1b2f;--papier:#fffaf2;--fond:#fbe9dc;--rose:#ff5c8a;--bleu:#3b6cff;--vert:#1fa36b;--rouge:#e5484d;--gris:#6b6880;--ligne:#ecdcd0}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Nunito",system-ui,sans-serif;color:var(--encre);background:var(--fond) radial-gradient(circle at 1px 1px,rgba(29,27,47,.08) 1px,transparent 1.5px) 0 0/14px 14px}
+#app{max-width:880px;margin:0 auto;padding:20px 16px 50px}
+h1,h2{font-family:"Bangers","Fredoka",system-ui,sans-serif;letter-spacing:.03em;font-weight:400;line-height:1.1}
+h1{font-size:46px;margin:4px 0 10px}h2{font-size:27px;margin:0 0 12px}
+a{color:var(--bleu)}
+.sur{margin:0;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.hero{background:var(--papier);border:3px solid var(--encre);border-radius:18px;box-shadow:6px 6px 0 var(--encre);padding:22px 22px 24px;margin-bottom:22px}
+.carte{background:var(--papier);border:2px solid var(--encre);border-radius:16px;box-shadow:4px 4px 0 var(--encre);padding:18px;margin:0 0 20px}
+.gros-btn,.btn{display:inline-block;font:800 16px "Nunito",sans-serif;border:2px solid var(--encre);border-radius:12px;padding:10px 16px;background:var(--rose);color:#fff;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 var(--encre);margin:3px 2px}
+.gros-btn{font-size:20px;padding:14px 22px;margin-top:8px}
+.btn.sec{background:#fff;color:var(--encre)}
+.btn:active,.gros-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--encre)}
+.btn:disabled{opacity:.45;cursor:default}
+.lien{background:none;border:0;color:var(--bleu);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.petit,.aide{font-size:14.5px;color:var(--gris)}
+.pied{text-align:center;font-size:13px;color:var(--gris)}
+code{background:#f1e6dc;padding:1px 5px;border-radius:5px;font-size:13px}
+.liste-lecons{list-style:none;margin:0;padding:0}
+.liste-lecons a{display:flex;gap:12px;align-items:center;padding:10px 6px;border-top:1px dashed var(--ligne);text-decoration:none;color:var(--encre)}
+.liste-lecons li:first-child a{border-top:0}
+.liste-lecons small{display:block;color:var(--gris);font-size:14px}
+.rond{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:2px solid var(--encre);background:#fff}
+.liste-lecons .fait .rond{background:var(--vert);color:#fff}
+.liste-lecons .cour .rond{background:var(--rose);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats b{display:block;font-size:28px}.stats span{font-size:14px;color:var(--gris)}
+.jauge{height:14px;border:2px solid var(--encre);border-radius:99px;background:#fff;overflow:hidden;margin:12px 0 6px}
+.jauge i{display:block;height:100%;background:var(--vert)}
+.fil{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;margin-bottom:8px}
+.titre-lecon h1{font-size:40px}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.video iframe,#yt{position:absolute;inset:0;width:100%;height:100%}
+.phrases{margin:0;padding-left:26px}
+.phrases li{padding:8px 4px;border-bottom:1px dashed var(--ligne);border-radius:8px}
+.phrases li.encours{background:#fff0c2}
+.ph{all:unset;cursor:pointer;font-size:18px;font-weight:600}
+.ph:hover,.ph:focus-visible{text-decoration:underline;outline:none}
+mark{background:#ffd6e2;border-radius:4px;padding:0 2px}
+.trad-btn{margin-left:8px;font:700 12.5px "Nunito",sans-serif;border:1.5px solid var(--encre);border-radius:99px;background:#fff;padding:1px 9px;cursor:pointer;vertical-align:2px}
+.trad{margin:6px 0 2px;color:#4a4560;font-style:italic}
+.mots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mots li{border:1.5px solid var(--encre);border-radius:12px;padding:8px 10px;background:#fff}
+.mots b{font-size:18px}.mots span{display:block}.mots small{display:block;color:var(--gris);font-size:13px;margin-top:3px}
+.dire{float:right;border:0;background:none;font-size:20px;cursor:pointer}
+.ver svg{width:100%;height:auto;border:2px solid var(--encre);border-radius:12px;display:block}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.onglets button{font:800 15px "Nunito",sans-serif;border:2px solid var(--encre);border-radius:99px;background:#fff;padding:6px 12px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--encre);color:#fff}
+.onglets button.fini::after{content:" ✓";color:var(--vert)}
+.onglets button[aria-selected=true].fini::after{color:#8ff0c4}
+.consigne{font-weight:800}
+.info{background:#e7f0ff;border-radius:10px;padding:8px 12px}
+.carte-flip{display:block;width:100%;max-width:440px;min-height:170px;margin:10px auto;border:3px solid var(--encre);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--encre);cursor:pointer;font:inherit;padding:18px;text-align:center}
+.carte-flip .recto{font-size:30px;font-weight:900}
+.carte-flip .verso{display:none;font-size:20px;font-weight:700}
+.carte-flip .verso small{display:block;font-weight:400;font-size:15px;color:var(--gris);margin-top:8px}
+.carte-flip.retournee{background:#fff6d6}.carte-flip.retournee .recto{display:none}.carte-flip.retournee .verso{display:block}
+.actions{text-align:center}
+.btn.ok{background:var(--vert)}.btn.ko{background:var(--rouge)}
+.assoc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.assoc>div{display:flex;flex-direction:column;gap:8px}
+.assoc button{font:700 15px "Nunito",sans-serif;border:2px solid var(--encre);border-radius:10px;background:#fff;padding:8px;cursor:pointer;text-align:left}
+.assoc button.sel{background:#ffe08a}
+.bon{background:#c9f2dc!important;border-color:var(--vert)!important}
+.faux{background:#ffd3d3!important;animation:secoue .4s}
+@keyframes secoue{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.phrase-trou{font-size:20px;font-weight:700}
+.reponse{min-height:34px;font-size:20px;font-weight:700;border-bottom:2px dashed var(--encre);padding:4px 0}
+.retour{font-weight:800;min-height:24px}
+.suite{text-align:right}
+.fin{text-align:center;border:3px dashed var(--vert);border-radius:14px;padding:12px;margin-top:12px;background:#effcf5}
+.gros{font-size:22px;font-weight:900}
+@media (max-width:560px){h1{font-size:36px}.titre-lecon h1{font-size:30px}.stats b{font-size:22px}.assoc button{font-size:14px}}
