@@ -75,3 +75,25 @@ mark{background:#ffd6e2;border-radius:4px;padding:0 2px}
 .gros{font-size:22px;font-weight:900}
 @media (max-width:560px){h1{font-size:36px}.titre-lecon h1{font-size:30px}.stats b{font-size:22px}.assoc button{font-size:14px}}
 .pron{display:block;color:var(--gris);font-size:14px;font-style:italic;margin:2px 0 4px}
+
+/* Prépa certificat */
+.chrono{font-weight:900;background:#fff0c2;border:2px solid var(--encre);border-radius:10px;padding:6px 12px;display:inline-block}
+.chrono.urgent{background:#ffd3d3}
+.doc{white-space:pre-wrap;font:600 17px/1.55 "Nunito",sans-serif;background:#fff;border:2px dashed var(--encre);border-radius:12px;padding:12px 14px;margin:8px 0}
+.corr{border-radius:12px;padding:10px 14px;margin-top:12px;border:2px solid var(--vert);background:#effcf5}
+.corr.ko{border-color:var(--rouge);background:#fff3f3}
+.corr p{margin:6px 0}
+.tab{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tab th,.tab td{border-bottom:1px dashed var(--ligne);padding:6px;text-align:left;vertical-align:middle}
+.jauge.mini{display:inline-block;width:90px;height:10px;margin:0 6px 0 0;vertical-align:middle}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.form label{font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.form input,input[type=date],textarea{font:600 16px "Nunito",sans-serif;border:2px solid var(--encre);border-radius:10px;padding:8px;background:#fff}
+textarea{width:100%}
+.verifs{list-style:none;padding:0}
+.wkarte{max-width:260px;margin:10px auto;border:3px solid var(--encre);border-radius:14px;background:#fff;box-shadow:4px 4px 0 var(--encre);padding:16px;text-align:center}
+.wkarte small{display:block;color:var(--gris);font-weight:700}.wkarte b{display:block;font-size:28px}
+.gros-img b{font-size:60px;line-height:1.1}
+h3{font-size:19px;margin:18px 0 6px}
+.carte-examen{border-color:var(--rose);background:#fff4f7}
+.chrono[hidden],.info[hidden]{display:none}

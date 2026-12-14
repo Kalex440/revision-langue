@@ -9,4 +9,5 @@ Apprendre une langue en comprenant de vraies vidéos YouTube sur les mangas, san
 - `assets/app.js`, `assets/style.css` : le moteur et le style.
 
 Site statique, hébergé gratuitement sur GitHub Pages. La progression est gardée dans le navigateur.
+- `allemand/examen.html` + `allemand/data/examen.js` + `assets/examen.js` : prépa certificat Goethe A1 / telc A1 (4 épreuves, chrono, correction « pourquoi », suivi des erreurs).
 - `outils/nouvelles_langues.py` : génère les dossiers des langues (sauf l’anglais). Turc et araméen : thèmes d’expressions sans vidéo, façon guide de conversation.

@@ -192,6 +192,7 @@ LANGUES = {
   video=dict(nom="Allemand", drapeau="🇩🇪", cle="rl:progres:de", id="tJfhZBzKk3s",
     titre="Learn German the Fun Way | Anime Story for Beginners (A1)", chaine="Fluent German Stories",
     langue="de-DE", niveau="débutant (A1)",
+    examen="examen.html", examenTexte="Goethe A1 / telc A1 : Lesen, Hören, Schreiben, Sprechen et grammaire, au format de l'examen, avec le chrono et une correction qui explique pourquoi.",
     source="Sous-titres : piste allemande générée automatiquement par YouTube, corrigée et traduite pour ce site."),
   lecons=[dict(n=1, titre="Hana et la petite étoile", resume="Hana part se promener en ville et rencontre une étoile qui parle.",
     debut=8.6, fin=89.5,

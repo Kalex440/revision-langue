@@ -8,6 +8,8 @@ window.VIDEO = {
  "chaine": "Fluent German Stories",
  "langue": "de-DE",
  "niveau": "débutant (A1)",
+ "examen": "examen.html",
+ "examenTexte": "Goethe A1 / telc A1 : Lesen, Hören, Schreiben, Sprechen et grammaire, au format de l'examen, avec le chrono et une correction qui explique pourquoi.",
  "source": "Sous-titres : piste allemande générée automatiquement par YouTube, corrigée et traduite pour ce site."
 };
 
