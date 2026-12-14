@@ -59,6 +59,7 @@
         <p>${esc(V.intro || "J'apprends en comprenant de vraies vidéos sur les mangas, pas avec des règles de grammaire.")}</p>
         <a class="gros-btn" href="lecons/jour-${suiv}.html">${toutFini ? "🔁 Revoir la dernière leçon" : `▶ Leçon du jour : jour ${suiv}`}</a></header>
       ${V.examen ? `<section class="carte carte-examen"><h2>🎓 Prépa certificat</h2><p>${esc(V.examenTexte || "Entraîne-toi aux 4 épreuves de l'examen, avec le chrono et une correction qui explique pourquoi.")}</p><a class="btn" href="${esc(V.examen)}">Ouvrir la prépa →</a></section>` : ""}
+      ${V.parcours ? `<section class="carte carte-parcours"><h2>🎬 ${esc(V.parcoursNom || "Parcours")}</h2><p>${esc(V.parcoursTexte || "")}</p><a class="btn" href="${esc(V.parcours)}">Ouvrir le parcours →</a></section>` : ""}
       <section class="carte">${VIDEO ? `<h2>📺 La vidéo</h2>
         <p><b>${esc(V.titre)}</b> · ${esc(V.chaine)} · <a href="https://www.youtube.com/watch?v=${esc(V.id)}" target="_blank" rel="noopener">voir sur YouTube</a></p>` : `<h2>🗂️ Les thèmes</h2><p>${esc(V.titre || "")}</p>`}
         <ol class="liste-lecons">${L.map(l => { const fait = P.faites.includes(l.n), cour = l.n === suiv && !toutFini;

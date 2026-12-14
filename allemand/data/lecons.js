@@ -8,6 +8,9 @@ window.VIDEO = {
  "chaine": "Fluent German Stories",
  "langue": "de-DE",
  "niveau": "débutant (A1)",
+ "parcours": "nicos-weg.html",
+ "parcoursNom": "Nicos Weg (DW)",
+ "parcoursTexte": "Le cours vidéo A1 gratuit de la Deutsche Welle : 18 chapitres qui suivent Nico en Allemagne. Coche tes leçons et suis ta progression.",
  "examen": "examen.html",
  "examenTexte": "Goethe A1 / telc A1 : Lesen, Hören, Schreiben, Sprechen et grammaire, au format de l'examen, avec le chrono et une correction qui explique pourquoi.",
  "source": "Sous-titres : piste allemande générée automatiquement par YouTube, corrigée et traduite pour ce site."

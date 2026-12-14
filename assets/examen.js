@@ -96,7 +96,7 @@
         <tr><td>🗣️ Sprechen</td><td>${E.durees.sprechen} min</td><td>Te présenter, poser des questions, faire une demande polie</td></tr></table>
         <p class="petit">Niveau A1 (CECRL) : comprendre et utiliser des expressions familières et des phrases très simples pour des besoins concrets. Durées indicatives : vérifie toujours le format exact sur le site du Goethe-Institut ou de telc avant de t'inscrire.</p>
         <h3>Pour t'entraîner encore plus</h3>
-        <ul><li><a href="https://viobean.com/fr" target="_blank" rel="noopener">Viobean</a> : telc A1–B2 et Goethe A1, correction par IA dans ta langue, oral avec un partenaire IA (payant après l'essai).</li>
+        <ul><li><a href="nicos-weg.html">Nicos Weg</a> : le cours vidéo A1 gratuit de la Deutsche Welle, avec ton suivi de progression ici. Idéal pour le vocabulaire et la grammaire avant les épreuves.</li><li><a href="https://viobean.com/fr" target="_blank" rel="noopener">Viobean</a> : telc A1–B2 et Goethe A1, correction par IA dans ta langue, oral avec un partenaire IA (payant après l'essai).</li>
         <li><a href="https://deutsch-pruefung.de/de/goethe/a1" target="_blank" rel="noopener">Deutsch-Prüfung</a> : des centaines d'exercices Goethe de A1 à C1, classés par compétence.</li>
         <li><a href="https://www.goethe.de/de/spr/prf/ueb/pa1.html" target="_blank" rel="noopener">Goethe-Institut</a> : les modèles d'examen officiels, gratuits.</li></ul>`;
       $("#ok").onclick = () => { P.date = $("#date").value; ecrire(); EPREUVES.plan(z); };
