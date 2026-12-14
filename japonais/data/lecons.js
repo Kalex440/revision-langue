@@ -9,6 +9,8 @@ window.VIDEO = {
  "langue": "ja-JP",
  "niveau": "débutant",
  "segmenter": true,
+ "ecriture": "ecriture.html",
+ "ecritureTexte": "Apprends les hiragana et les katakana : les voir, les entendre, les tracer au doigt, puis écrire tes premiers mots.",
  "source": "Sous-titres : piste japonaise écrite par la chaîne (avec furigana), traduite pour ce site. La lecture en rōmaji est entre parenthèses."
 };
 

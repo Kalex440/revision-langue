@@ -14,7 +14,7 @@ def theme(n, titre, niveau, resume, note, lignes, mots, oreille):
 
 
 TURC = dict(
- video=dict(nom="Turc", drapeau="🇹🇷", cle="rl:progres:tr", langue="tr-TR", niveau="débutant",
+ video=dict(nom="Turc", drapeau="🇹🇷", cle="rl:progres:tr", langue="tr-TR", niveau="débutant", ecriture="ecriture.html", ecritureTexte="Les lettres spéciales du turc (ç, ş, ğ, ı, ö, ü) et des dictées avec les phrases de tes leçons.",
    titre="Expressions du quotidien, thème par thème, comme un guide de conversation. Touche une phrase pour l'écouter ; la prononciation « à la française » est dessous.",
    intro="J'apprends les phrases utiles, thème par thème : je les écoute, je les comprends, je les répète, puis je joue avec.",
    source="Phrases et traductions écrites pour ce site. La voix est celle de ton téléphone ou de ton navigateur (voix turque)."),
@@ -143,7 +143,7 @@ TURC = dict(
    [0, 1, 3, 4, 7])])
 
 ARAMEEN = dict(
- video=dict(nom="Araméen", drapeau="📜", cle="rl:progres:arc", langue="syr", niveau="débutant (soureth)", voix=False,
+ video=dict(nom="Araméen", drapeau="📜", cle="rl:progres:arc", langue="syr", niveau="débutant (soureth)", voix=False, ecriture="ecriture.html", ecritureTexte="L'alphabet syriaque : les 22 lettres, à tracer au doigt, puis tes premiers mots écrits de droite à gauche.",
    titre="Vocabulaire de base en soureth, l'araméen parlé aujourd'hui par les Assyriens et les Chaldéens. Les mots sont écrits en lettres latines ; l'écriture syriaque est sous chaque phrase. Il n'y a pas d'audio : aucun téléphone n'a de voix araméenne.",
    intro="J'apprends les premiers mots d'araméen, thème par thème, avec des jeux. À faire vérifier par quelqu'un qui le parle : la prononciation change selon les villages.",
    source="Phrases écrites pour ce site, sans enregistrement audio. L'orthographe et la prononciation varient selon les régions : si tu connais quelqu'un qui parle soureth, fais-lui vérifier."),
@@ -229,7 +229,7 @@ LANGUES = {
  "japonais": dict(
   video=dict(nom="Japonais", drapeau="🇯🇵", cle="rl:progres:ja", id="4r6EUB5_GOs",
     titre="Learn Japanese with Anime #2 | Cafe conversation", chaine="Chibi Japanese",
-    langue="ja-JP", niveau="débutant", segmenter=True,
+    langue="ja-JP", niveau="débutant", segmenter=True, ecriture="ecriture.html", ecritureTexte="Apprends les hiragana et les katakana : les voir, les entendre, les tracer au doigt, puis écrire tes premiers mots.",
     source="Sous-titres : piste japonaise écrite par la chaîne (avec furigana), traduite pour ce site. La lecture en rōmaji est entre parenthèses."),
   lecons=[dict(n=1, titre="Commander un matcha au café", resume="Toute la scène : accueil, commande, taille du verre et addition.",
     debut=3.5, fin=103,

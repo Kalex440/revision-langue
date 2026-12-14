@@ -5,6 +5,8 @@ window.VIDEO = {
  "cle": "rl:progres:tr",
  "langue": "tr-TR",
  "niveau": "débutant",
+ "ecriture": "ecriture.html",
+ "ecritureTexte": "Les lettres spéciales du turc (ç, ş, ğ, ı, ö, ü) et des dictées avec les phrases de tes leçons.",
  "titre": "Expressions du quotidien, thème par thème, comme un guide de conversation. Touche une phrase pour l'écouter ; la prononciation « à la française » est dessous.",
  "intro": "J'apprends les phrases utiles, thème par thème : je les écoute, je les comprends, je les répète, puis je joue avec.",
  "source": "Phrases et traductions écrites pour ce site. La voix est celle de ton téléphone ou de ton navigateur (voix turque)."

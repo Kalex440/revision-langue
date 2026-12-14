@@ -6,6 +6,8 @@ window.VIDEO = {
  "langue": "syr",
  "niveau": "débutant (soureth)",
  "voix": false,
+ "ecriture": "ecriture.html",
+ "ecritureTexte": "L'alphabet syriaque : les 22 lettres, à tracer au doigt, puis tes premiers mots écrits de droite à gauche.",
  "titre": "Vocabulaire de base en soureth, l'araméen parlé aujourd'hui par les Assyriens et les Chaldéens. Les mots sont écrits en lettres latines ; l'écriture syriaque est sous chaque phrase. Il n'y a pas d'audio : aucun téléphone n'a de voix araméenne.",
  "intro": "J'apprends les premiers mots d'araméen, thème par thème, avec des jeux. À faire vérifier par quelqu'un qui le parle : la prononciation change selon les villages.",
  "source": "Phrases écrites pour ce site, sans enregistrement audio. L'orthographe et la prononciation varient selon les régions : si tu connais quelqu'un qui parle soureth, fais-lui vérifier."
