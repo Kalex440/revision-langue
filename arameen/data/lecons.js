@@ -44,13 +44,13 @@ window.LECONS = [
    [
     3,
     "Dakh iwat?",
-    "Comment vas-tu ? (à une fille)",
-    "ܕܟ ܝܘܬ"
+    "Comment vas-tu ? (à une fille ; le ܝ final, muet, marque le féminin)",
+    "ܕܟ ܝܘܬܝ"
    ],
    [
     4,
     "Spay iwin.",
-    "Je vais bien.",
+    "Je vais bien. (ܫܦܝܪ garde l'orthographe ancienne « shapir », mais se prononce « spay »)",
     "ܫܦܝܪ ܝܘܢ"
    ],
    [
